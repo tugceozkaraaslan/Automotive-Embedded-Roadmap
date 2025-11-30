@@ -1,4 +1,23 @@
+# Derleme çıktıları
+build/
+bin/
+lib/
 *.exe
-*.o
 *.out
+*.o
+*.obj
+
+# Debug ve IDE dosyaları
+Debug/
+Release/
 .vscode/
+.idea/
+*.pdb
+*.ilk
+*.log
+
+# CMake dosyaları (Sadece CMakeLists.txt kalmalı)
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
