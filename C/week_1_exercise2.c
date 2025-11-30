@@ -13,11 +13,10 @@ typedef struct {
     uint8_t speed;       // Hız
     uint8_t temperature; // Sıcaklık
     uint8_t status;      // Durum bitleri
-} VehicleData;
+}  __attribute__((packed))VehicleData;  // Padding'i önlemek için packed attribute kullanıyoruz
 
 void parse_vehicle_data(void *ptr) {
     // GÖREV 1: void pointer'ı uygun bir formata cast et
-
     // İPUCU: (uint8_t*) kullanarak byte byte erişebilirsin.
     
     uint8_t *bytePtr = (uint8_t*)ptr;
@@ -74,6 +73,16 @@ int main() {
     // Not: RPM için 0xB8 0x0B yazdım (Little Endian: 0x0BB8 = 3000)
 
     parse_vehicle_data(raw_data);
+    printf("\n--- GOREV 2: Padding Testi ---\n");
+    
+    // Tembel Yöntem: Direkt Cast Etmek
+    // (void pointer'ı direkt struct pointer'ına çeviriyoruz)
+    VehicleData *tembel_car = (VehicleData*)raw_data;
 
+    printf("Tembel Yontem RPM: %d (Beklenen: 3000)\n", tembel_car->rpm);
+    printf("Tembel Yontem Hiz: %d (Beklenen: 100)\n", tembel_car->speed);
+    
+    // Bellekte Struct'ın kapladığı yere bak
+    printf("Struct Boyutu (sizeof): %lu byte (Beklenen: 6 byte)\n", sizeof(VehicleData));
     return 0;
 }
